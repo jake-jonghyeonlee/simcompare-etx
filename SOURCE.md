@@ -11,5 +11,7 @@
 
 | 이 저장소 경로 | 원본 경로 |
 |---|---|
-| `bundles/etx/*.py`, `bundles/etx/dv/*.py` | 같은 경로 (`scripts/build_single_file.py`, `scripts/build_etx_stage_runners.py` 로 생성) |
+| `bundles/etx/simcompare_job_etx.py` | 같은 경로 (`scripts/build_single_file.py`, `scripts/build_etx_stage_runners.py` 로 생성) |
 | `configs/etx/templates/*.yaml` | 같은 경로 |
+
+단계별 실행기(`bundles/etx/simcompare_job_models_0*.py`, `bundles/etx/dv/`)는 넣지 않았다. 원본 저장소에 있다.
