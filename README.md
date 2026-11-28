@@ -41,11 +41,11 @@
    data/input/thk_info-QA4_R00.txt  기준 제품 층간 거리표
    data/input/thk_info-QA4_T00.txt  대상 제품 층간 거리표
    data/input/pairs.csv             전극 쌍 표(두 제품 공통)
-   data/input/density/              밀도 CSV(제품군마다 _line.csv, _pixel.csv)
+   data/input/density/              밀도 CSV. 예시 mobile_line.csv, mobile_pixel.csv (템플릿 model_group = mobile 기준)
    data/input/dl1/QA4_R00/          기준 제품 DL1 PNG
    data/input/dl1/QA4_T00/          대상 제품 DL1 PNG
    ```
-5. `real.yaml` 에서 `[모델]` 표시가 붙은 줄만 고친다: `product_id`, `source_id`, `interlayer_distance_path`. 기준 제품은 `reference` 절, 대상 제품은 `target` 절이다. 자세한 칸은 [02 입력 준비](docs/02_입력_준비.md).
+5. `real.yaml` 에서 `[모델]` 표시가 붙은 줄만 고친다: `product_id`, `source_id`, `interlayer_distance_path`. `product_id` 는 제품마다 두 곳(절 바로 아래, `condition_assignment` 안)이며 둘 다 바꾼다. 기준 제품은 `reference` 절, 대상 제품은 `target` 절이다. 자세한 칸은 [02 입력 준비](docs/02_입력_준비.md).
 6. `compare2.yaml` 에서 `[모델]` 표시가 붙은 줄만 고친다: `model_group`, `resolution`, `hotspot_root`, `dl1_model`. 제품군 이름은 밀도 파일 이름(`<제품군>_line.csv`)과 맞아야 한다.
 7. `simcompare_job_etx.py` 맨 위 EDIT 블록을 아래 값으로 고친다. 다른 이름은 건드리지 않는다.
    ```python
@@ -60,7 +60,7 @@
    ```text
    python simcompare_job_etx.py
    ```
-   ETX 가 인자 없이 실행하는 wrapper 를 쓰면 그 wrapper 로 이 파일을 돌린다. 로그의 마지막 줄이 `DRY_RUN = True: nothing was run or moved` 이면 성공이다. `오류:` 줄이 나오면 [07 오류와 대처](docs/07_오류와_대처.md) 를 본다.
+   원천에 ETX 전용 실행 명령은 없다. 서버의 Python(3.8 이상, numpy·Pillow 가 있는 것)으로 이 파일을 그대로 실행한다. 호출 이름(`python` 또는 `python3`)은 서버 환경을 따른다. wrapper 가 파일만 실행하는 경우는 [01 시작하기](docs/01_시작하기.md) 의 5절을 본다. 로그의 마지막 줄이 `DRY_RUN = True: nothing was run or moved` 이면 성공이다. `오류:` 줄이 나오면 [07 오류와 대처](docs/07_오류와_대처.md) 를 본다.
 9. DRY_RUN 이 깨끗하면 `DRY_RUN = False` 로 바꿔 다시 돌린다. 제품 두 개의 자산(01·02)이 만들어진다. 시간이 걸린다.
 10. 자산이 끝나면 `data/products/products_sheet.html` 을 열어 제품마다 자산 상태가 `정상` 인지 확인한다.
 11. 비교를 돌린다. EDIT 를 이렇게 바꾸고 다시 실행한다.
@@ -70,7 +70,7 @@
     COMPARE = [("QA4_R00", "QA4_T00")]   # (기준, 대상)
     COMPARE_STEPS = ["02", "08"]
     ```
-12. 보고서는 `data/compare/QA4_R00__QA4_T00/ledger_report/` 폴더 안의 HTML 이다(pair 모드의 파일 이름은 `ledger_report.html`). 읽는 법은 [06 결과 읽기](docs/06_결과_읽기.md).
+12. 보고서는 `data/compare/QA4_R00__QA4_T00/ledger_report/` 폴더 안의 `ledger_report.html` 이다. 읽는 법은 [06 결과 읽기](docs/06_결과_읽기.md).
 
 > 처음 한 번은 [04 제품 모드 따라하기](docs/04_제품_모드_따라하기.md) 의 "처음 한 번 확인 목록" 도 함께 본다.
 
