@@ -11,7 +11,7 @@
    ```
    이 명령이 통합 실행기와 단계별 실행기를 만든다. 단일 파일 번들 빌더는 `scripts/build_single_file.py` 다(`--out`, `--overwrite` 옵션은 원본 문서 참고).
 3. 만든 `bundles/etx/simcompare_job_etx.py` 를 **같은 경로**로 이 저장소에 복사한다. 이 저장소는 단계별 실행기를 넣지 않는다.
-4. `configs/etx/templates/*.yaml` 이 바뀌었으면 같은 경로로 복사한다.
+4. `configs/etx/templates/*.yaml` 이 바뀌었으면 같은 경로로 복사한다. 복사한 뒤 입력 경로 칸(`hotspot_root`, `interlayer_distance_path`)과 머리 주석을 권장 입력 트리로 다시 바꾼다(`SOURCE.md` 의 표).
 5. `SOURCE.md` 를 갱신한다.
    - 원본 브랜치와 commit
    - 실행기 payload sha256. 실행기 파일 맨 위 docstring 의 "소스 해시" 와 `PAYLOAD_SHA256` 값이다.

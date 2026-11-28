@@ -34,13 +34,13 @@
    - `bundles/etx/simcompare_job_etx.py` → `~/sc_work/simcompare_job_etx.py`
    - `configs/etx/templates/real.yaml` → `~/sc_work/real.yaml`
    - `configs/etx/templates/compare2.yaml` → `~/sc_work/compare2.yaml`
-4. 입력 자료를 `~/sc_work/data/input/` 아래에 둔다. 템플릿의 예시 경로 그대로 둔다.
+4. 입력 자료를 `~/sc_work/data/input/` 아래에 권장 입력 트리대로 둔다. 템플릿이 이 경로를 쓴다.
    ```text
-   data/input/QA4_R00/              기준 제품 hotspot 폴더
-   data/input/QA4_T00/              대상 제품 hotspot 폴더
-   data/input/thk_info-QA4_R00.txt  기준 제품 층간 거리표
-   data/input/thk_info-QA4_T00.txt  대상 제품 층간 거리표
-   data/input/pairs.csv             전극 쌍 표(두 제품 공통)
+   data/input/hotspots/QA4_R00/         기준 제품 hotspot 폴더
+   data/input/hotspots/QA4_T00/         대상 제품 hotspot 폴더
+   data/input/thk/thk_info-QA4_R00.txt  기준 제품 층간 거리표
+   data/input/thk/thk_info-QA4_T00.txt  대상 제품 층간 거리표
+   data/input/pairs.csv                 전극 쌍 표(모든 제품 공통)
    data/input/density/              밀도 CSV. 예시 mobile_line.csv, mobile_pixel.csv (템플릿 model_group = mobile 기준)
    data/input/dl1/QA4_R00/          기준 제품 DL1 PNG
    data/input/dl1/QA4_T00/          대상 제품 DL1 PNG

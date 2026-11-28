@@ -16,7 +16,7 @@
 #         gen.*.yaml 과 제품 자산 경로는 products-step·pair-step 이 만들어 쓴다. 실행기는 이 파일만 넘긴다. 손으로 주지 않는다.
 #         설명서: docs/product_assets.md
 #
-# 권장 입력 트리(data/input/hotspots/<P>, dl1/<P>, thk/thk_info-<P>.txt, density/, pairs.csv)는 docs/product_assets.md 2.2. 이 템플릿의 경로는 예시다.
+# 이 템플릿은 권장 입력 트리(data/input/hotspots/<P>, dl1/<P>, thk/thk_info-<P>.txt, density/, pairs.csv)를 쓴다(docs/02_입력_준비.md).
 #
 # 경로 규칙: 입력 경로는 모두 이 파일이 있는 폴더(BASE_DIR) 기준 상대 경로. 절대 경로·..·백슬래시는 거부된다.
 #   입력은 data/products, data/compare, data/_runs(출력 루트) 안에 두지 않는다.
@@ -50,7 +50,7 @@ groups:
 products:
   QA4_R00:
     note: "기준 설계 r0"
-    hotspot_root: data/input/QA4_R00
+    hotspot_root: data/input/hotspots/QA4_R00
     include_cno: true
     model_group: mobile
     resolution: [1500, 1850]
@@ -74,17 +74,17 @@ products:
         - {actual_layer: SD3,  stack_order: 10, density_process_layer: SD3}
         - {actual_layer: PXL,  stack_order: 11, density_process_layer: PXL}
       pair_table_path: data/input/pairs.csv                       # 그룹 안 모든 제품이 같은 내용
-      interlayer_distance_path: data/input/thk_info-QA4_R00.txt   # vertical case 가 있으면 필수
+      interlayer_distance_path: data/input/thk/thk_info-QA4_R00.txt   # vertical case 가 있으면 필수
       electrode_role_policy: electrode_id
       max_materialized_source_cells: 20000000000
       max_group_mask_cells: 5000000000
   QA4_T00:
     note: "대상 설계 t0"
-    hotspot_root: data/input/QA4_T00
+    hotspot_root: data/input/hotspots/QA4_T00
     include_cno: true
     model_group: mobile
     resolution: [1500, 1850]
     dl1_model: QA4_T00
     condition_assignment:
       <<: *assignment
-      interlayer_distance_path: data/input/thk_info-QA4_T00.txt
+      interlayer_distance_path: data/input/thk/thk_info-QA4_T00.txt

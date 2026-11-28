@@ -1,6 +1,6 @@
 # ETX compare2.yaml 템플릿 (새 입력 구조, 2026-11-12, Run 20261112-vdist-filter)
 #
-# 권장 입력 트리(data/input/hotspots/<P>, dl1/<P>, thk/thk_info-<P>.txt, density/, pairs.csv)는 docs/product_assets.md 2.2. 이 템플릿의 경로는 예시다.
+# 이 템플릿은 권장 입력 트리(data/input/hotspots/<P>, dl1/<P>, thk/thk_info-<P>.txt, density/, pairs.csv)를 쓴다(docs/02_입력_준비.md).
 #
 # 통합 실행기(bundles/etx/simcompare_job_etx.py)의 02(compare2)·07(보고서) 단계가 읽는다. 이 파일을 BASE_DIR 에 real.yaml 옆 compare2.yaml 로 복사한 뒤
 # [모델] 표시 줄만 바꾼다. 통합 실행기는 04·06 단계의 지름·창과 모든 단계의 hotspot·DL1 root 도 이 파일에서 읽는다.
@@ -43,13 +43,13 @@ products:
   reference:
     model_group: mobile                  # [모델] 기준 A 제품군(model_groups 의 키). 밀도 파일 <제품군>_line/_pixel.csv 를 고른다
     resolution: [1500, 1850]             # [모델] 기준 A 패널 해상도(가로, 세로 unit 픽셀 수)
-    hotspot_root: data/input/QA4_R00     # [모델] data/input/<기준 A 모델>. CNO 폴더(lateralopen-CNO-<층>)도 여기서 읽는다
+    hotspot_root: data/input/hotspots/QA4_R00     # [모델] data/input/hotspots/<기준 A 모델>. CNO 폴더(lateralopen-CNO-<층>)도 여기서 읽는다
     unit_size_um: [45, 45]               # [모델] 선택. unit 한 변 µm. 생략하면 hotspot frame 크기에서 계산
     dl1_model: QA4_R00                   # [모델] data/input/dl1 아래 기준 A 모델 폴더 이름
   target:
     model_group: mobile                  # [모델] 대상 B 제품군
     resolution: [1500, 1850]             # [모델] 대상 B 패널 해상도
-    hotspot_root: data/input/QA4_T00     # [모델] data/input/<대상 B 모델>
+    hotspot_root: data/input/hotspots/QA4_T00     # [모델] data/input/hotspots/<대상 B 모델>
     # unit_size_um: [45, 45]             # [모델] 선택
     dl1_model: QA4_T00                   # [모델] data/input/dl1 아래 대상 B 모델 폴더 이름
 
