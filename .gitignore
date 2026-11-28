@@ -1,0 +1,7 @@
+# 작업 폴더에서 실행기를 돌릴 때 생기는 산출물이 실수로 커밋되지 않게 한다.
+data/
+runs/
+*.log
+.simcompare_*
+gen.*.yaml
+__pycache__/
