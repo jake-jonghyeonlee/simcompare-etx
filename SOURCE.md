@@ -5,9 +5,11 @@
 | 항목 | 값 |
 |---|---|
 | 원본 저장소 | `jake-jonghyeonlee/particle-sim-compare` |
-| 원본 브랜치 | `feat/template-export` |
-| 원본 commit | `89125b1c9f162d4e000e98e50e1d67dbcc8b4578` |
-| 실행기 payload sha256 | `5b9496a2b9ee9d2ba6d703263c2455f80500768d52b4df19dc3dec0565a64e67` |
+| 원본 브랜치 | `feat/auto-exclude` (병합 전 미리보기) |
+| 원본 commit | `1bb339b5ac6ec5549f7f8c81a1327f16d93792eb` |
+| 실행기 payload sha256 | `b789442c37dbb74035531b870a79a55d431493a96ec1e578f33486487c618cff` |
+
+> **미리보기 브랜치(`preview/auto-exclude`)**: pairs.csv 에 없는 전극 쌍과 같은 이름 쌍(A/A)을 계산에서 자동 제외하는 실행기다(사유 `auto:unregistered`, `auto:same_name`). 원본은 아직 `feat/template-export` 에 병합되지 않았다. 제외된 쌍 이름은 02 실행 로그에 `compare2: <role> auto-excluded pairs (...)` 로 나오고, 08 "계산에서 제외한 전극 쌍" 표에는 사유 코드 그대로 나온다. 옛 `compare2.json` 은 `compare2_stale_pair_exclusion_rule` 로 거부되므로 pair 모드는 `STEPS = ['02','08']`, 제품 모드는 P02 → C02 → C08 을 다시 돈다. 설명서(docs/)는 아직 이전 규칙 기준이다 — 병합 뒤 main 에서 갱신한다.
 
 | 이 저장소 경로 | 원본 경로 |
 |---|---|
