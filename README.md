@@ -89,6 +89,6 @@
 
 ## 출처와 버전
 
-실행기는 원본 저장소의 `feat/template-export` 브랜치 commit `89125b1c9f162d4e000e98e50e1d67dbcc8b4578` 에서 만들었다. 실행기 payload sha256 은 `5b9496a2b9ee9d2ba6d703263c2455f80500768d52b4df19dc3dec0565a64e67` 이다. 자세한 표는 [SOURCE.md](SOURCE.md).
+실행기는 원본 저장소의 `feat/template-export` 브랜치 commit `721d1ba12780d82a62400a8372aa8964c81657d1` 에서 만들었다. 실행기 payload sha256 은 `b789442c37dbb74035531b870a79a55d431493a96ec1e578f33486487c618cff` 이다. 자세한 표는 [SOURCE.md](SOURCE.md).
 
 이 저장소는 ETX(Linux) 전용이다. 로컬 PC(Windows·macOS) 실행기는 원본 저장소의 `bundles/local/` 에 있다.
